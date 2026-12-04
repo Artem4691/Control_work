@@ -1,10 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "todo/base.html" %}
+
+{% block title %}Список задач{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 style="margin: 0;">Мои задачи</h1>
+        <a href="{% url 'task_create' %}" class="btn">+ Добавить задачу</a>
+    </div>
+
+    {% for task in tasks %}
+        <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 15px;">
+            <div>
+                <a href="{% url 'task_detail' task.id %}" style="font-size: 18px; font-weight: 600; color: #0f172a; text-decoration: {% if task.is_completed %}line-through{% else %}none{% endif %};">
+                    {{ task.title }}
+                </a>
+                <div style="margin-top: 8px;">
+                    {% if task.is_completed %}
+                        <span class="badge-done">Выполнено</span>
+                    {% else %}
+                        <span class="badge-pending">Не выполнено</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                <a href="{% url 'task_toggle' task.id %}" class="btn {% if task.is_completed %}btn-warning{% else %}btn-success{% endif %}">
+                    {% if task.is_completed %}Вернуть в работу{% else %}Выполнить{% endif %}
+                </a>
+                <a href="{% url 'task_detail' task.id %}" class="btn btn-secondary">Детали</a>
+            </div>
+        </div>
+    {% empty %}
+        <p style="color: #64748b;">Задач пока нет. Нажмите <strong>«+ Добавить задачу»</strong>, чтобы создать первую!</p>
+    {% endfor %}
+{% endblock %}

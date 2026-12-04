@@ -1,10 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "todo/base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'task_list' %}">← Назад к списку задач</a></p>
+
+    <h1>{{ task.title }}</h1>
+
+    <p>
+        Статус:
+        {% if task.is_completed %}
+            <span class="badge-done">Выполнено</span>
+        {% else %}
+            <span class="badge-pending">Не выполнено</span>
+        {% endif %}
+    </p>
+
+    <p style="color: #64748b; font-size: 14px;">
+        Дата создания: <strong>{{ task.created_at|date:"d.m.Y H:i" }}</strong>
+    </p>
+
+    <h3>Описание</h3>
+    <p style="background: #f8fafc; padding: 16px; border-radius: 8px; line-height: 1.6;">
+        {{ task.description|default:"Описание не добавлено." }}
+    </p>
+
+    <div style="margin-top: 24px; display: flex; gap: 10px;">
+        <a href="{% url 'task_toggle' task.id %}?next=detail" class="btn {% if task.is_completed %}btn-warning{% else %}btn-success{% endif %}">
+            {% if task.is_completed %}Отметить как невыполненную{% else %}Отметить как выполненную{% endif %}
+        </a>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">К списку</a>
+    </div>
+{% endblock %}
